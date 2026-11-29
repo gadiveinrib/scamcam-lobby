@@ -68,7 +68,6 @@ function start(){if(started)return;started=true;document.getElementById('load').
   const req=el.requestFullscreen||el.webkitRequestFullscreen;
   const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
   const goFs=()=>{tap.hidden=true;if(req&&!isFs()){try{const p=req.call(el);if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
-  if(req&&!isFs()){tap.hidden=false;tap.focus();setTimeout(()=>{tap.hidden=true},10000)}
   document.addEventListener('click',goFs);
   document.addEventListener('keydown',goFs);
   prep(0);requestAnimationFrame(n=>{t0=n;frame(n)})}
