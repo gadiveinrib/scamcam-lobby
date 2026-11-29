@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScamCam Lobby Loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap">
+<style>
+/* VOICE: a lobby screen, no chrome
+   IDEA: a film reel of street life behind the brand
+   PICTURE: full-bleed photos, hard cuts every ~0.34 s
+   COLOUR and TYPE: warm film grade, white logo, Montserrat 700
+   LAYOUT: logo dead centre, url bottom centre */
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#16120E;overflow:hidden;cursor:none}
+#stage{position:fixed;inset:0;overflow:hidden;background:#16120E}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+#stage img.on{visibility:visible}
+.shade{position:absolute;inset:0;background:radial-gradient(40% 46% at 50% 50%,rgba(22,18,14,.45),transparent 78%),rgba(22,18,14,.14)}
+.grain{position:absolute;inset:0;background-size:220px 220px}
+.edge{position:absolute;inset:0;background:radial-gradient(118% 96% at 50% 50%,transparent 50%,rgba(22,18,14,.72))}
+.mark{position:absolute;left:50%;top:50%;width:33.3vw;transform:translate(-50%,-50%)}
+.sc-logo{display:block;width:100%;height:auto;fill:#fff;filter:drop-shadow(0 .3vw 1.5vw rgba(0,0,0,.4))}
+.url{position:absolute;left:0;right:0;bottom:5vh;margin:0;text-align:center;font:700 2.6vh/1 Montserrat,"Plus Jakarta Sans",Arial,sans-serif;letter-spacing:.03em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#tap{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12vh;background:transparent;border:0;color:#fff;font:700 18px/1 Montserrat,Arial,sans-serif;cursor:pointer}
+#tap span{background:rgba(0,0,0,.55);padding:14px 22px;border-radius:10px}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#16120E;color:#F3ECE1;font:700 18px/1 Montserrat,Arial,sans-serif}
+</style></head><body>
+<div id="stage"><div class="shade"></div><div class="grain" id="grain"></div><div class="edge"></div>
+<div class="mark"><svg class="sc-logo" viewBox="6 188 1116 536" aria-label="ScamCam"><path transform="translate(10.36 439.01)" d="M 115.515625 4.578125 C 183.71875 4.578125 219.84375 -26.46875 219.84375 -71.25 C 219.84375 -120.609375 179.640625 -134.859375 141.46875 -144.015625 C 106.359375 -152.15625 94.140625 -156.234375 94.140625 -167.9375 C 94.140625 -179.640625 104.828125 -185.234375 121.625 -185.234375 C 147.578125 -185.234375 172.515625 -176.078125 193.390625 -162.84375 L 219.84375 -212.21875 C 198.984375 -226.46875 163.359375 -238.671875 123.15625 -238.671875 C 64.125 -238.671875 25.453125 -209.671875 25.453125 -164.890625 C 25.453125 -118.578125 69.71875 -101.78125 109.421875 -92.109375 C 140.453125 -84.984375 151.65625 -79.390625 151.65625 -67.171875 C 151.65625 -54.96875 141.46875 -48.859375 122.140625 -48.859375 C 90.078125 -48.859375 60.5625 -61.0625 42.75 -74.296875 L 15.265625 -24.9375 C 39.6875 -8.140625 74.8125 4.578125 115.515625 4.578125 Z M 115.515625 4.578125"/><path transform="translate(214.93 439.01)" d="M 147.078125 4.578125 C 193.390625 4.578125 218.328125 -12.71875 232.5625 -21.890625 L 206.109375 -71.75 C 195.421875 -64.625 179.640625 -55.984375 153.6875 -55.984375 C 113.484375 -55.984375 86.515625 -81.421875 86.515625 -117.046875 C 86.515625 -152.671875 114 -178.125 154.703125 -178.125 C 179.140625 -178.125 195.421875 -169.46875 206.109375 -162.34375 L 233.078125 -212.71875 C 219.34375 -222.390625 193.390625 -238.671875 147.078125 -238.671875 C 73.796875 -238.671875 18.328125 -185.234375 18.328125 -117.046875 C 18.328125 -48.34375 72.265625 4.578125 147.078125 4.578125 Z M 147.078125 4.578125"/><path transform="translate(421.04 439.01)" d="M 208.65625 -234.09375 L 205.59375 -211.703125 C 188.296875 -227.484375 163.875 -238.671875 132.828125 -238.671875 C 68.1875 -238.671875 18.828125 -186.265625 18.828125 -117.046875 C 18.828125 -47.84375 66.671875 4.578125 131.296875 4.578125 C 165.90625 4.578125 191.34375 -10.6875 208.65625 -32.0625 L 211.203125 0 L 270.234375 0 L 270.234375 -234.09375 Z M 146.0625 -55.984375 C 111.953125 -55.984375 86 -82.4375 86 -117.046875 C 86 -152.15625 111.953125 -178.125 146.0625 -178.125 C 182.703125 -178.125 206.109375 -152.671875 206.109375 -117.046875 C 206.609375 -81.9375 182.703125 -55.984375 146.0625 -55.984375 Z M 146.0625 -55.984375"/><path transform="translate(687.20 439.01)" d="M 320.109375 -238.671875 C 284.984375 -238.671875 258.015625 -220.359375 243.765625 -197.453125 C 226.46875 -222.390625 197.453125 -238.671875 160.3125 -238.671875 C 124.171875 -238.671875 94.140625 -218.328125 81.9375 -192.875 L 79.390625 -234.09375 L 31.546875 -234.09375 L 31.546875 0 L 98.21875 0 L 98.21875 -122.140625 C 98.21875 -153.1875 117.046875 -178.625 149.109375 -178.625 C 176.59375 -178.625 195.421875 -155.21875 195.421875 -120.109375 L 195.421875 0 L 262.09375 0 L 262.09375 -121.125 C 262.09375 -154.703125 281.9375 -178.625 312.46875 -178.625 C 340.96875 -178.625 359.28125 -155.21875 359.28125 -120.109375 L 359.28125 0 L 425.953125 0 L 425.953125 -129.765625 C 425.953125 -194.90625 381.6875 -238.671875 320.109375 -238.671875 Z M 320.109375 -238.671875"/><path transform="translate(214.93 708.70)" d="M 147.078125 4.578125 C 193.390625 4.578125 218.328125 -12.71875 232.5625 -21.890625 L 206.109375 -71.75 C 195.421875 -64.625 179.640625 -55.984375 153.6875 -55.984375 C 113.484375 -55.984375 86.515625 -81.421875 86.515625 -117.046875 C 86.515625 -152.671875 114 -178.125 154.703125 -178.125 C 179.140625 -178.125 195.421875 -169.46875 206.109375 -162.34375 L 233.078125 -212.71875 C 219.34375 -222.390625 193.390625 -238.671875 147.078125 -238.671875 C 73.796875 -238.671875 18.328125 -185.234375 18.328125 -117.046875 C 18.328125 -48.34375 72.265625 4.578125 147.078125 4.578125 Z M 147.078125 4.578125"/><path transform="translate(421.04 708.70)" d="M 208.65625 -234.09375 L 205.59375 -211.703125 C 188.296875 -227.484375 163.875 -238.671875 132.828125 -238.671875 C 68.1875 -238.671875 18.828125 -186.265625 18.828125 -117.046875 C 18.828125 -47.84375 66.671875 4.578125 131.296875 4.578125 C 165.90625 4.578125 191.34375 -10.6875 208.65625 -32.0625 L 211.203125 0 L 270.234375 0 L 270.234375 -234.09375 Z M 146.0625 -55.984375 C 111.953125 -55.984375 86 -82.4375 86 -117.046875 C 86 -152.15625 111.953125 -178.125 146.0625 -178.125 C 182.703125 -178.125 206.109375 -152.671875 206.109375 -117.046875 C 206.609375 -81.9375 182.703125 -55.984375 146.0625 -55.984375 Z M 146.0625 -55.984375"/><path transform="translate(687.20 708.70)" d="M 320.109375 -238.671875 C 284.984375 -238.671875 258.015625 -220.359375 243.765625 -197.453125 C 226.46875 -222.390625 197.453125 -238.671875 160.3125 -238.671875 C 124.171875 -238.671875 94.140625 -218.328125 81.9375 -192.875 L 79.390625 -234.09375 L 31.546875 -234.09375 L 31.546875 0 L 98.21875 0 L 98.21875 -122.140625 C 98.21875 -153.1875 117.046875 -178.625 149.109375 -178.625 C 176.59375 -178.625 195.421875 -155.21875 195.421875 -120.109375 L 195.421875 0 L 262.09375 0 L 262.09375 -121.125 C 262.09375 -154.703125 281.9375 -178.625 312.46875 -178.625 C 340.96875 -178.625 359.28125 -155.21875 359.28125 -120.109375 L 359.28125 0 L 425.953125 0 L 425.953125 -129.765625 C 425.953125 -194.90625 381.6875 -238.671875 320.109375 -238.671875 Z M 320.109375 -238.671875"/></svg></div><p class="url">scamcam.com</p></div>
+<button id="tap" type="button" hidden><span>Press OK for full screen</span></button>
+<div id="load">Loading <span id="pct">0</span>%</div>
+<script>
+{
+const NAMES=["alley-night", "arched-windows", "autumn-joy", "balloons", "bay-bridge", "block-faces", "blue-booth", "braids-man", "cafe-window", "camera-bw", "chaos-store", "classic-car", "couple-ride", "crosswalk", "curly-man", "diamonds-neon", "flower-market", "friends-walk", "graffiti-alley", "graffiti-letters", "graffiti-trio", "graffiti-yard", "green-eyes", "guitar-truck", "hype-lights", "laughing-boy", "light-trails", "line-faces", "love-heart", "magazines", "monster-mural", "mural-trio", "neon-cars", "neon-district", "neon-kiosk", "night-mall", "night-vendor", "nyc-avenue", "old-bazaar", "park-friends", "park-selfie", "pizza-neon", "poppies", "rain-market", "sale-sign", "selfie-trio", "skater-bw", "smiling-man", "snack-shop", "sneakers", "spray-cans", "stair-room", "sticker-wall", "stone-street", "studio-trio", "tower-street", "toy-camera", "two-friends", "two-shirts", "two-sneakers", "whiskey-man", "window-light"];
+const ORDER=[12, 46, 10, 57, 51, 53, 30, 16, 0, 19, 24, 11, 8, 29, 61, 54, 21, 40, 22, 48, 18, 31, 28, 43, 47, 59, 42, 38, 17, 1, 39, 33, 58, 50, 14, 7, 36, 49, 44, 35, 45, 15, 55, 26, 27, 5, 2, 13, 32, 56, 37, 23, 6, 34, 52, 4, 3, 41, 25, 9, 60, 20, 6, 20, 13, 12, 16, 3, 55, 35, 52, 34, 0, 1, 30, 58, 40, 8, 60, 39, 14, 53, 51, 48, 54, 22, 27, 61, 47, 25, 43, 17, 24, 41, 2, 42, 46, 9, 45, 10, 26, 32, 7, 4, 38, 18, 28, 21, 31, 33, 57, 36, 5, 56, 49, 44, 11, 50, 15, 19, 23, 29, 59, 37, 19, 34, 1, 60, 23, 12, 57, 6, 40, 20, 44, 45, 36, 16, 2, 46, 48, 38, 56, 30, 37, 33, 41, 32, 54, 51, 0, 29, 21, 59, 4, 11, 52, 9, 14, 24, 22, 26, 42, 43, 27, 53, 17, 35, 55, 28, 61, 5, 58, 50, 25, 15];
+const HOLD=60/ORDER.length;
+const stage=document.getElementById('stage'),first=stage.firstChild;
+let done=0;
+const imgs=NAMES.map(n=>{const i=new Image();i.decoding='async';i.alt='';i.src='img/'+n+'.webp';
+  const fin=()=>{done++;document.getElementById('pct').textContent=Math.round(done*100/NAMES.length);if(done===NAMES.length)start()};
+  i.onload=fin;i.onerror=fin;stage.insertBefore(i,first);return i});
+const c=document.createElement('canvas');c.width=c.height=220;
+const x=c.getContext('2d'),d=x.createImageData(220,220);let seed=11;
+const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(let i=0;i<d.data.length;i+=4){const v=rnd()<.5?0:255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=Math.floor(rnd()*34)}
+x.putImageData(d,0,0);
+const grain=document.getElementById('grain');grain.style.backgroundImage='url('+c.toDataURL()+')';
+const jit=[[0,0],[71,113],[149,37]];
+let t0=0,shown=-1,g=-1;
+function frame(now){
+  const t=(now-t0)/1000;
+  const k=Math.floor(t/HOLD)%ORDER.length,idx=ORDER[k];
+  if(idx!==shown){if(shown>=0)imgs[shown].classList.remove('on');imgs[idx].classList.add('on');shown=idx}
+  const gi=Math.floor(t*12)%3;if(gi!==g){g=gi;grain.style.backgroundPosition=jit[g][0]+'px '+jit[g][1]+'px'}
+  requestAnimationFrame(frame);
+}
+let started=false;
+function start(){if(started)return;started=true;document.getElementById('load').remove();
+  const tap=document.getElementById('tap'),el=document.documentElement;
+  const req=el.requestFullscreen||el.webkitRequestFullscreen;
+  const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  const goFs=()=>{tap.hidden=true;if(req&&!isFs()){try{const p=req.call(el);if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+  if(req&&!isFs()){tap.hidden=false;tap.focus();setTimeout(()=>{tap.hidden=true},10000)}
+  document.addEventListener('click',goFs);
+  document.addEventListener('keydown',goFs);
+  requestAnimationFrame(n=>{t0=n;frame(n)})}
+setTimeout(start,20000);
+}
+</script></body></html>
