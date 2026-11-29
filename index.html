@@ -35,10 +35,12 @@ const NAMES=["alley-night", "arched-windows", "autumn-joy", "balloons", "bay-bri
 const ORDER=[12, 46, 10, 57, 51, 53, 30, 16, 0, 19, 24, 11, 8, 29, 61, 54, 21, 40, 22, 48, 18, 31, 28, 43, 47, 59, 42, 38, 17, 1, 39, 33, 58, 50, 14, 7, 36, 49, 44, 35, 45, 15, 55, 26, 27, 5, 2, 13, 32, 56, 37, 23, 6, 34, 52, 4, 3, 41, 25, 9, 60, 20, 6, 20, 13, 12, 16, 3, 55, 35, 52, 34, 0, 1, 30, 58, 40, 8, 60, 39, 14, 53, 51, 48, 54, 22, 27, 61, 47, 25, 43, 17, 24, 41, 2, 42, 46, 9, 45, 10, 26, 32, 7, 4, 38, 18, 28, 21, 31, 33, 57, 36, 5, 56, 49, 44, 11, 50, 15, 19, 23, 29, 59, 37, 19, 34, 1, 60, 23, 12, 57, 6, 40, 20, 44, 45, 36, 16, 2, 46, 48, 38, 56, 30, 37, 33, 41, 32, 54, 51, 0, 29, 21, 59, 4, 11, 52, 9, 14, 24, 22, 26, 42, 43, 27, 53, 17, 35, 55, 28, 61, 5, 58, 50, 25, 15];
 const HOLD=60/ORDER.length;
 const stage=document.getElementById('stage'),first=stage.firstChild;
-let done=0;
-const imgs=NAMES.map(n=>{const i=new Image();i.decoding='async';i.alt='';i.src='img/'+n+'.webp';
-  const fin=()=>{done++;document.getElementById('pct').textContent=Math.round(done*100/NAMES.length);if(done===NAMES.length)start()};
-  i.onload=fin;i.onerror=fin;stage.insertBefore(i,first);return i});
+const SRC=NAMES.map(n=>'img/'+n+'.jpg');
+const buf=[0,1].map(()=>{const i=document.createElement('img');i.alt='';stage.insertBefore(i,first);return i});
+let done=0,warm=[];
+SRC.forEach((u,j)=>{const i=new Image();
+  const fin=()=>{done++;document.getElementById('pct').textContent=Math.round(done*100/SRC.length);i.onload=i.onerror=null;if(done===SRC.length){warm=null;start()}};
+  i.onload=fin;i.onerror=fin;i.src=u;warm.push(i)});
 const c=document.createElement('canvas');c.width=c.height=220;
 const x=c.getContext('2d'),d=x.createImageData(220,220);let seed=11;
 const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -46,11 +48,17 @@ for(let i=0;i<d.data.length;i+=4){const v=rnd()<.5?0:255;d.data[i]=d.data[i+1]=d
 x.putImageData(d,0,0);
 const grain=document.getElementById('grain');grain.style.backgroundImage='url('+c.toDataURL()+')';
 const jit=[[0,0],[71,113],[149,37]];
-let t0=0,shown=-1,g=-1;
+let t0=0,cur=-1,g=-1,front=0;
+function prep(k){const el=buf[1-front];const u=SRC[ORDER[k%ORDER.length]];if(el.getAttribute('src')!==u)el.src=u}
 function frame(now){
   const t=(now-t0)/1000;
-  const k=Math.floor(t/HOLD)%ORDER.length,idx=ORDER[k];
-  if(idx!==shown){if(shown>=0)imgs[shown].classList.remove('on');imgs[idx].classList.add('on');shown=idx}
+  const k=Math.floor(t/HOLD)%ORDER.length;
+  if(k!==cur){
+    const u=SRC[ORDER[k]];const back=buf[1-front];
+    if(back.getAttribute('src')!==u)back.src=u;
+    back.classList.add('on');buf[front].classList.remove('on');front=1-front;cur=k;
+    setTimeout(()=>prep(k+1),30);
+  }
   const gi=Math.floor(t*12)%3;if(gi!==g){g=gi;grain.style.backgroundPosition=jit[g][0]+'px '+jit[g][1]+'px'}
   requestAnimationFrame(frame);
 }
@@ -63,7 +71,7 @@ function start(){if(started)return;started=true;document.getElementById('load').
   if(req&&!isFs()){tap.hidden=false;tap.focus();setTimeout(()=>{tap.hidden=true},10000)}
   document.addEventListener('click',goFs);
   document.addEventListener('keydown',goFs);
-  requestAnimationFrame(n=>{t0=n;frame(n)})}
-setTimeout(start,20000);
+  prep(0);requestAnimationFrame(n=>{t0=n;frame(n)})}
+setTimeout(start,60000);
 }
 </script></body></html>
